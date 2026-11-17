@@ -1,4 +1,4 @@
-import { laptops } from "../dataBase";
+import { laptops } from "../dataBase";``
 type Laptobs = typeof laptops
 interface propsFilter {
     filtered : Laptobs
