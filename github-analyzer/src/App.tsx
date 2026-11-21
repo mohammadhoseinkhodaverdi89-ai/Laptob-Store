@@ -1,23 +1,31 @@
 import Header from "./Header/Header"
-import { BrowserRouter, Route, Routes, type LinkProps } from 'react-router-dom'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { useState } from "react"
 import { laptops } from "./dataBase"
-import { Filter } from "lucide-react"
 import Productfilter from "./Header/Productfilter"
-import Footer from "../src/Footer/Footer"
+import Footer from "./Footer/Footer"
 
 type LaptonInterface = typeof laptops
 
 function App() {
-  const [input, setInput] = useState("")
-  const [filtered,setFiltered] = useState<LaptonInterface>(laptops)
-  const [year,setYear] = useState()
+  const [input, setInput] = useState<null | string>(null);
+  const [filtered,setFiltered] = useState<LaptonInterface>(laptops);
+  const [year,setYear] = useState<number | null>(null);
+  const [brand,setBrand] = useState<string | null>(null);
+  const [order,setOrder] = useState<string>("ز بالا به پایین");
     const Allfilter = () => (
     [...filtered].filter((item) => {
-      const filterInput = item.model.toLowerCase().includes(input.toLowerCase());
-      const filterYear = item.year === year;
-      setInput("")
-      return filterInput
+      const filterInput = item.model.toLowerCase().includes(String(input).toLowerCase());
+      const filterYear = year === null || item.year === year;
+      const filterBrand = brand === null || item.brand === brand;
+      return filterInput && filterYear && filterBrand
+    })
+    .sort((a,b) => {
+      if(order === "ز بالا به پایین") {
+        return a.price - b.price
+      }else{
+        return b.price - a.price
+      }
     })
   )
   return (
@@ -29,10 +37,14 @@ function App() {
             <Header
             input={input}
             setInput={setInput}
-            filter={filtered}
-            setFilter={setFiltered}
+            // filtered={filtered}
+            setFiltered={setFiltered}
             year={year}
             setYear={setYear}
+            brand={brand}
+            setBrand={setBrand}
+            order={order}
+            setOrder={setOrder}
             Allfilter={Allfilter}
           />
           <Footer />
