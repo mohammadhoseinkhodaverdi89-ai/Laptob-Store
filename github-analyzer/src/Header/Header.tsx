@@ -45,7 +45,7 @@ function Header({ input, setInput, setFiltered, Allfilter, year, setYear ,brand 
     }, [])
     return (
         <div className="w-full">
-            <header className="w-[100%] flex items-center justify-between px-3 py-3 fixed top-0 z-50  backdrop-blur-xl shadow-sm rounded-b-2xl border border-gray-300">
+            <header className="w-[100%] flex items-center justify-between px-3 py-3 fixed top-0 z-50  backdrop-blur-xl shadow-sm rounded-b-2xl border-b border-gray-300">
                 <div>
                     <p><UserRound size={26} /></p>
                 </div>

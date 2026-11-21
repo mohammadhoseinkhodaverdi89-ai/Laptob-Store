@@ -10,7 +10,7 @@ const items = [
 
 function Footer() {
     return (
-        <footer className="w-full fixed bottom-0 flex justify-between border border-gray-200 rounded-t-2xl py-3 px-4 shadow-[0_-5px_4px_rgba(0,0,0,0.15)] backdrop-blur-md">
+        <footer className="w-full fixed bottom-0 flex justify-between border-t border-gray-200 rounded-t-2xl py-3 px-4 shadow-[0_-5px_4px_rgba(0,0,0,0.15)] backdrop-blur-md">
             {items.map((item) => {
                 const Icon = item.icon
                 return (

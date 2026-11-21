@@ -4,6 +4,7 @@ import { useState } from "react"
 import { laptops } from "./dataBase"
 import Productfilter from "./Header/Productfilter"
 import Footer from "./Footer/Footer"
+import MyProduct from "./MyPorduct/Procut"
 
 type LaptonInterface = typeof laptops
 
@@ -29,7 +30,7 @@ function App() {
     })
   )
   return (
-    <div className="w-full min-h-screen font-vazir" dir="rtl">
+    <div className="w-full min-h-screen bg-white font-vazir" dir="rtl">
       <BrowserRouter>
         <Routes>
           <Route path='/' element={
