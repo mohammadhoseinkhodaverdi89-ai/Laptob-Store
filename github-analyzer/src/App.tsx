@@ -4,7 +4,11 @@ import { useState } from "react"
 import { laptops } from "./dataBase"
 import Productfilter from "./Header/Productfilter"
 import Footer from "./Footer/Footer"
+<<<<<<< HEAD
 import MyProduct from "./MyPorduct/Procut"
+=======
+import Product from "./Product/Product"
+>>>>>>> 45ef056a5b649ae4f35f47b4ce10b99039b5e0a4
 
 type LaptonInterface = typeof laptops
 
@@ -49,6 +53,7 @@ function App() {
             Allfilter={Allfilter}
           />
           <Footer />
+          <Product />
          </>
           } />
           <Route path="/filter" element={<Productfilter filtered={filtered} />}/>
