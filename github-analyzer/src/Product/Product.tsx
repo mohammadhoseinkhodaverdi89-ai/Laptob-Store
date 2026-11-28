@@ -1,7 +1,11 @@
 import { laptops } from "../dataBase";
 import { CalendarDays } from "lucide-react";
 import { ShoppingCart } from "lucide-react";
+import { useCartStore } from "../ZustandStore/Zustand";
+import { useNavigate } from "react-router-dom";
 function Product() {
+    const addProduct = useCartStore((state) => state.addProduct)
+    const navigate = useNavigate()
     const result = laptops.slice(0, 10)
     return (
         <div className="overflow-x-auto w-full h-full mt-2.5 px-2 py-2">
@@ -23,7 +27,10 @@ function Product() {
                             <p className="text-xs text-gray-900">{item.price.toLocaleString("fa-IR")}تومان </p>
                         </div>
 
-                        <button className="text-xs flex flex-row items-center gap-3 text-white bg-gray-800/90 px-4 py-1.5 rounded-lg"><ShoppingCart size={18} />افزودن به سبد خرید</button>
+                        <button className="text-xs flex flex-row items-center gap-3 text-white bg-gray-800/90 px-4 py-1.5 rounded-lg" onClick={() => {
+                            addProduct(item);
+                            navigate("/shopping");
+                        }}><ShoppingCart size={18} />افزودن به سبد خرید</button>
                     </div>
                 ))}
             </div>
