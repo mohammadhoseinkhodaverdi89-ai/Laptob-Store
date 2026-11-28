@@ -1,31 +1,32 @@
 import { create } from "zustand";
+import Product from "../Product/Product";
 
 interface CartItem {
-  id: number;
-  brand: string;
-  model: string;
-  price: number;
-  photo?: string;
-  quantity?: number;
+    id: number;
+    brand: string;
+    model: string;
+    price: number;
+    photo?: string;
+    quantity: number;
 }
 
 interface CartState {
-    product : CartItem[];
-    addProduct : (item : Omit<CartItem,"quantity">) => void;
+    product: CartItem[];
+    addProduct: (item: Omit<CartItem, "quantity">) => void;
 }
 
-const useCounterStore = create<CartState>((set) => ({
-    product: CartItem[],
-    addProduct : (item) => 
+export const useCounterStore = create<CartState>((set) => ({
+    product: [],
+    addProduct: (item) =>
         set((state) => {
-            const isExist = state.product.find((p) => p.id === item.id)
-            if(isExist) {
+            const isExist = state.product.find((prev) => prev.id === item.id)
+            if (isExist) {
                 return {
-                    product : state.product.map((p) => 
-                    p.id === item.id ? {...p,quantity : p.quantity + 1} : p
-                    )
+                    product: state.product.map((prev) => {
+                        prev.id === item.id ? { ...prev, quantity: prev.quantity + 1 } : prev
+                    })
                 }
-            }
-            return {product : [...state.product, {...item}]}
-        })
+                }
+                Product : [...state.product , {...item,quantity : 1}]
+            })
 }))
