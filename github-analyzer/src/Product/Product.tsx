@@ -1,7 +1,9 @@
 import { laptops } from "../dataBase";
 import { CalendarDays } from "lucide-react";
 import { ShoppingCart } from "lucide-react";
+import { useCounterStore } from "../ZustandStore/Zustand";
 function Product() {
+    const addProduct = useCounterStore((s) => s.addProduct)
     const result = laptops.slice(0, 10)
     return (
         <div className="overflow-x-auto w-full h-full mt-2.5 px-2 py-2">
