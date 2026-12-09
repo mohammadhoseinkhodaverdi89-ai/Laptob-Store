@@ -2,8 +2,6 @@ import { useCartStore } from "../ZustandStore/Zustand";
 
 function ShoppingCart() {
   const items = useCartStore((state) => state.product);
-  const removeProduct = useCartStore((state) => state.removeProduct);
-  const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   if (items.length === 0) {
     return (
@@ -14,40 +12,52 @@ function ShoppingCart() {
   }
 
   return (
-    <div className="space-y-4">
-      {items.map((item) => (
-        <div
-          key={item.id}
-          className="flex gap-4 p-4 bg-white border border-gray-100 rounded-xl shadow-sm"
-        >
-          <img
-            src={item.photo}
-            alt={item.model}
-            className="w-24 h-24 object-cover rounded-lg"
-          />
-          <div className="flex-1">
-            <p className="font-bold text-gray-900">{item.brand} {item.model}</p>
-            <p className="text-sm text-gray-500 mt-1">
-              {item.price.toLocaleString("fa-IR")} تومان × {item.quantity}
-            </p>
-            <p className="text-lg font-bold text-gray-900 mt-2">
-              {(item.price * item.quantity).toLocaleString("fa-IR")} تومان
-            </p>
-          </div>
-          <button
-            onClick={() => removeProduct(item.id)}
-            className="text-red-500 hover:text-red-700 font-medium"
-          >
-            حذف
-          </button>
-        </div>
-      ))}
-      <div className="border-t border-gray-200 pt-4">
-        <p className="text-right text-xl font-bold text-gray-900">
-          جمع کل: {total.toLocaleString("fa-IR")} تومان
+
+<div className="space-y-4" dir="rtl">
+  {items.map((item) => (
+    <div
+      key={item.id}
+      className="group flex flex-col sm:flex-row gap-4 p-4 sm:p-5 bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-md hover:border-gray-300 transition-all duration-300"
+    >
+      <div className="w-full sm:w-32 h-40 sm:h-28 shrink-0 bg-gray-50 rounded-xl overflow-hidden">
+        <img
+          src={item.photo}
+          alt={item.model}
+          className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300"
+        />
+      </div>
+
+      <div className="flex-1 flex flex-col justify-center">
+        <p className="font-bold text-gray-900 text-base sm:text-lg">
+          {item.brand} {item.model}
         </p>
+
+        <p className="text-sm text-gray-500 mt-2">
+          قیمت واحد: {item.price.toLocaleString("fa-IR")} تومان
+        </p>
+
+        <div className="flex items-center justify-between mt-4 gap-2">
+          <span className="text-sm text-gray-600 bg-gray-100 px-3 py-1.5 rounded-lg">
+            تعداد: {item.quantity}
+          </span>
+
+          <p className="text-base sm:text-lg font-extrabold text-indigo-600">
+            {(item.price * item.quantity).toLocaleString("fa-IR")} تومان
+          </p>
+        </div>
       </div>
     </div>
+  ))}
+
+  <div className="bg-gray-50 border border-gray-200 rounded-2xl p-5 mt-6">
+    <div className="flex items-center justify-between">
+      <span className="text-gray-600 font-medium">
+        جمع کل سبد خرید
+      </span>
+    </div>
+  </div>
+</div>
+
   );
 }
 

@@ -5,6 +5,7 @@ import { useCartStore } from "../ZustandStore/Zustand";
 import { useNavigate } from "react-router-dom";
 function Product() {
     const addProduct = useCartStore((state) => state.addProduct)
+    const Message = useCartStore((state) => state.message)
     const navigate = useNavigate()
     const result = laptops.slice(0, 10)
     return (
@@ -30,7 +31,7 @@ function Product() {
                         <button className="text-xs flex flex-row items-center gap-3 text-white bg-gray-800/90 px-4 py-1.5 rounded-lg" onClick={() => {
                             addProduct(item);
                             navigate("/shopping");
-                        }}><ShoppingCart size={18} />افزودن به سبد خرید</button>
+                        }}><ShoppingCart size={18} />{Message}</button>
                     </div>
                 ))}
             </div>

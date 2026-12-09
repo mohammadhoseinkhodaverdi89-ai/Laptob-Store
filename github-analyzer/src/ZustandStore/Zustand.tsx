@@ -12,11 +12,12 @@ interface CartItem {
 interface CartState {
   product: CartItem[];
   addProduct: (item: Omit<CartItem, "quantity">) => void;
+  message : string
 }
 
 export const useCartStore = create<CartState>((set) => ({
   product: [],
-
+  message: "افزودن به سبد خرید",
   addProduct: (item) =>
     set((state) => {
       const isExist = state.product.find((p) => p.id === item.id)
@@ -31,6 +32,9 @@ export const useCartStore = create<CartState>((set) => ({
       }
       return {
         product: [...state.product, { ...item, quantity: 1 }],
+        product : state.product.map((p) => (
+          p.id === item.id ? message : "به سبد خرید اصافه شد" : message : 
+        ))
       };
     }),
 }));
