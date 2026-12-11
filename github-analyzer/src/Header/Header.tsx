@@ -1,13 +1,6 @@
-import { UserRound } from "lucide-react";
-import { Menu } from "lucide-react"
-import { Laptop } from "lucide-react";
-import { Search } from "lucide-react";
-import { Funnel } from "lucide-react";
-import { CalendarDays } from "lucide-react";
-import { Tag } from "lucide-react";
-import { ArrowUpDown } from "lucide-react";
+import { UserRound, Menu, Laptop, Search, Funnel, CalendarDays, Tag, ArrowUpDown, LayoutGrid, ShoppingCart, Heart, House } from "lucide-react";
 import photo1 from "./Photo/Neon Gaming Laptop on Rocky Ledge.png";
-import photo2 from "./Photo/Mylove.jpg"
+import photo2 from "./Photo/Mylove.jpg";
 import React, { useEffect, useState } from "react";
 import { laptops } from "../dataBase";
 import { useNavigate } from "react-router-dom";
@@ -26,13 +19,13 @@ interface headerProps {
     year: number | null
     setYear: React.Dispatch<React.SetStateAction<number | null>>
 
-    brand : string | null
-    setBrand : React.Dispatch<React.SetStateAction<string | null>>
+    brand: string | null
+    setBrand: React.Dispatch<React.SetStateAction<string | null>>
 
-    order: string 
-    setOrder : React.Dispatch<React.SetStateAction<string>>
+    order: string
+    setOrder: React.Dispatch<React.SetStateAction<string>>
 }
-function Header({ input, setInput, setFiltered, Allfilter, year, setYear ,brand , setBrand ,order,setOrder }: headerProps) {
+function Header({ input, setInput, setFiltered, Allfilter, year, setYear, brand, setBrand, order, setOrder }: headerProps) {
     const [isopen, setIsopen] = useState<string | null>(null)
     const [count, setCount] = useState<number>(0)
     const navigate = useNavigate()
@@ -46,7 +39,7 @@ function Header({ input, setInput, setFiltered, Allfilter, year, setYear ,brand 
     }, [])
     return (
         <div className="w-full">
-            <header className="w-[100%] flex items-center justify-between px-3 py-3 fixed top-0 z-50  backdrop-blur-xl shadow-sm rounded-b-2xl border border-gray-300">
+            <header className="w-[100%] flex items-center justify-between px-3 py-3 fixed top-0 z-50  backdrop-blur-xl shadow-sm rounded-b-2xl border border-gray-300 md:hidden">
                 <div>
                     <p><UserRound size={26} /></p>
                 </div>
@@ -58,17 +51,45 @@ function Header({ input, setInput, setFiltered, Allfilter, year, setYear ,brand 
                     <p><Menu size={26} /></p>
                 </div>
             </header>
-            <div className="w-full relative mt-17 px-2">
+
+
+            <header className="md:flex w-full bg-gray-50 border-b-[1px] border-gray-200 shadow-md backdrop-blur-xl flex-row items-center justify-between md:px-4 lg:px-10 md:py-4 lg:py-5 md:fixed md:top-0 md:z-50">
+                <div className="flex gap-5 lg:gap-8">
+                    <div className="flex flex-row-reverse md:gap-1 lg:gap-2 items-center">
+                        <h1 className="font-semibold md:text-base lg:text-lg">Laptob<span className="text-blue-600">Store</span></h1>
+                        <p className="text-blue-600"><Laptop size={22} className="lg:w-6 lg:h-6" /></p>
+                    </div>
+                    <div>
+                        <ul className="flex flex-row md:gap-5 lg:gap-7 md:text-sm lg:text-base cursor-pointer">
+                            <li className="relative after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-7.5 after:h-[3px] after:bg-blue-600 after:scale-x-0 after:transition-transform after:duration-250 hover:after:scale-x-100 hover:text-blue-600 transition-all duration-250">خانه</li>
+                            <li className="relative after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-7.5 after:h-[3px] after:scale-x-0 after:transition-transform after:duration-250 after:bg-blue-600 hover:after:scale-x-100 hover:text-blue-600 transition-all duration-250">محصولات</li>
+                            <li className="relative after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-7.5 after:h-[3px] after:scale-x-0 after:transition-transform after:duration-250 after:bg-blue-600 hover:after:scale-x-100 hover:text-blue-600 transition-all duration-250">درباره ما</li>
+                            <li className="relative after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-7.5 after:h-[3px] after:scale-x-0 after:transition-transform after:duration-250 after:bg-blue-600 hover:after:scale-x-100 hover:text-blue-600 transition-all duration-250">تماس باما</li>
+                        </ul>
+                    </div>
+                </div>
+                <div className="flex relative md:gap-6 lg:gap-8">
+                    <input type="text" className="border shadow-xs border-gray-100 bg-gray-200 rounded-lg hover:ring-1 hover:ring-gray-200 md:pr-7 lg:pr-9 lg:pl-10 md:py-0.5 lg:py-1.5 placeholder:text-xs outline-0 focus:ring-1 focus:ring-gray-300 lg:placeholder:text-sm" placeholder="جستجو دراپتاب ها..." value={input ?? ""} onChange={((e: React.ChangeEvent<HTMLInputElement>) => setInput(e.target.value))} />
+                    <p className="absolute -translate-y-1/2 top-1/2 md:right-1.5 lg:right-2 text-gray-600"><Search size={15} className="lg:w-[18px] lg:h-[18px]" /></p>
+                    <div className="flex flex-row items-center md:gap-6 lg:gap-7">
+                        <p><ShoppingCart size={18} className="lg:w-6 lg:h-6" /></p>
+                        <p><UserRound size={18} className="lg:w-6 lg:h-6" /></p>
+                    </div>
+                </div>
+            </header>
+
+
+            <div className="w-full relative mt-17 px-2 md:hidden">
                 <input type="text" placeholder="جستجو در لپتاب ها..." className="bg-gray-200 w-full rounded-lg py-1.5 px-12 shadow-md outline-none " value={input ?? ""} onChange={((e: React.ChangeEvent<HTMLInputElement>) => setInput(e.target.value))} />
                 <p className="absolute top-2 right-5 text-gray-700"><Search size={19} /></p>
             </div>
-            <div className="overflow-hidden relative mt-2.5 px-1">
+            <div className="overflow-hidden relative mt-2.5 px-1 md:mt-18">
                 <motion.img
-                initial={{opacity : 0 , scale : 0.7}}
-                animate={{opacity : 1  , scale : 1}}
-                transition={{duration : 0.3}}
-                src={photos[count]} alt="laptob-photos" className="rounded-2xl aspect-video" />
-                <motion.div  className="flex flex-col gap-2 items-start absolute -translate-y-1/2 top-1/2 right-0 text-white px-3">
+                    initial={{ opacity: 0, scale: 0.7 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.3 }}
+                    src={photos[count]} alt="laptob-photos" className="rounded-2xl aspect-video" />
+                <motion.div className="flex flex-col gap-2 items-start absolute -translate-y-1/2 top-1/2 right-0 text-white px-3">
                     <p className="bg-gradient-to-r from-blue-500 to-purple-600 text-xs font-medium px-2 py-1 rounded-2xl">
                         قدرت بیشتر، تجربه بهتر
                     </p>
@@ -98,7 +119,7 @@ function Header({ input, setInput, setFiltered, Allfilter, year, setYear ,brand 
                             {[2022, 2023, 2024, 2025].map((item) => (
                                 <p
                                     key={item}
-                                    className={`text-xs transition-all duration-300 hover:scale-105 active:scale-90
+                                    className={`text-xs bg-white transition-all duration-300 hover:scale-105 active:scale-90 z-50
                                     ${year === item ? "text-blue-600" : "text-gray-700"}`}
                                     onClick={() => setYear(item)}
                                 >
@@ -114,7 +135,7 @@ function Header({ input, setInput, setFiltered, Allfilter, year, setYear ,brand 
                         <div className="absolute top-full left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 border border-gray-200 rounded-lg shadow-lg mt-2 px-3 py-2">
                             {["ASUS", "Lenovo", "Dell", "HP", "Acer"].map((item, index) => (
 
-                                <p key={index} className={`text-xs transition-color transition-transform duration-300 hover:text-blue-600 hover:scale-95 active:scale-90 
+                                <p key={index} className={`text-xs transition-color transition-transform duration-300 hover:text-blue-600 hover:scale-95 active:scale-90 z-50
                                 ${brand === item ? "text-blue-600" : "text-gray-700"}`} onClick={() => setBrand(item)}>{item}</p>
                             ))}
                         </div>
@@ -134,7 +155,6 @@ function Header({ input, setInput, setFiltered, Allfilter, year, setYear ,brand 
                     </div>
                 </div>
             </div>
-
         </div>
     )
 }
