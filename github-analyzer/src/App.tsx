@@ -31,7 +31,7 @@ function App() {
     })
   )
   return (
-    <div className="w-full min-h-screen font-vazir bg-white" dir="rtl">
+    <div className="w-full min-h-screen font-vazir md:px-2 bg-white" dir="rtl">
       <BrowserRouter>
         <Routes>
           <Route path='/' element={

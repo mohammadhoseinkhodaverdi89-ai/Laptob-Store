@@ -1,15 +1,19 @@
 import { laptops } from "../dataBase";
-import { CalendarDays } from "lucide-react";
-import { ShoppingCart } from "lucide-react";
+import { CalendarDays, ShoppingCart, Trash2 } from "lucide-react";
 import { useCartStore } from "../ZustandStore/Zustand";
 import { useNavigate } from "react-router-dom";
 function Product() {
-    const addProduct = useCartStore((state) => state.addProduct)
-    const Product = useCartStore((state) => state.product)
-    const navigate = useNavigate()
-    const result = laptops.slice(0, 10)
+    const product = useCartStore((state) => state.product);
+    const addProduct = useCartStore((state) => state.addProduct);
+    const increament = useCartStore((state) => state.increament);
+    const deacrement = useCartStore((state) => state.decreament);
+    const navigate = useNavigate();
+    const result = laptops.slice(0, 10);
+    const Finder = (id: number) => product.find((item) => {
+        return item.id === id
+    })
     return (
-        <div className="overflow-x-auto w-full h-full mt-2.5 px-2 py-2">
+        <div className="overflow-x-auto w-full h-full mt-2.5 px-2 py-2 scrollbar-none">
             <div className="flex flex-row items-center gap-2 h-full">
                 {result.map((item) => (
                     <div key={item.id} className="flex flex-col gap-2 items-center w-[195px] h-[287px] shrink-0 border border-gray-100 rounded-xl py-2.5 px-4 shadow-md">
@@ -28,10 +32,28 @@ function Product() {
                             <p className="text-xs text-gray-900">{item.price.toLocaleString("fa-IR")}تومان </p>
                         </div>
 
-                        <button className="text-xs flex flex-row items-center gap-3 text-white bg-gray-800/90 px-4 py-1.5 rounded-lg" onClick={() => {
-                            addProduct(item);
-                            navigate("/shopping");
-                        }}><ShoppingCart size={18} />افزودن به سبد خرید</button>
+                        {Finder(item.id) ? (
+                            <div className="bg-gray-100 px-4 py-0.5 flex flex-row-reverse items-center justify-between w-2/3 border border-gray-200 shadow-md rounded-lg">
+                                {/* <button onClick={() => deleteProduct(item.id)}><Trash2 size={18} className="text-rose-600"/></button> */}
+                                <div className="flex flex-row-reverse items-center gap-4">
+                                    {Finder(item.id)?.quantity === 1 ? (
+                                        <button onClick={() => deacrement(item.id)} className="text-rose-600">
+                                            <Trash2 size={18} />
+                                        </button>
+                                    ) : (
+                                            <button onClick={() => deacrement(item.id)} className="text-rose-600">
+                                                -
+                                            </button>
+                                    )}
+                                    <p className="text-rose-600">{Finder(item.id)?.quantity}</p>
+                                    <button onClick={() => increament(item.id)} className="text-rose-600">+</button>
+                                </div>
+                            </div>
+                        ) : (
+                            <button className="text-xs flex flex-row items-center gap-3 text-white bg-gray-800/90 px-4 py-1.5 rounded-lg" onClick={() => {
+                                addProduct(item);
+                            }}><ShoppingCart size={18} />افرودن به سبد خرید</button>
+                        )}
                     </div>
                 ))}
             </div>
