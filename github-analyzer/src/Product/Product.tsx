@@ -13,51 +13,96 @@ function Product() {
         return item.id === id
     })
     return (
-        <div className="overflow-x-auto w-full h-full mt-2.5 px-2 py-2 scrollbar-none">
-            <div className="flex flex-row items-center gap-2 h-full">
-                {result.map((item) => (
-                    <div key={item.id} className="flex flex-col gap-2 items-center w-[195px] h-[287px] shrink-0 border border-gray-100 rounded-xl py-2.5 px-4 shadow-md">
-                        <img src={item.photo} alt="" className="w-full h-full object-cover object-fit aspect-[4/3]" />
-                        <div className="flex flex-col items-center gap-0.5">
-                            <p className="text-center text-sm text-blue-500 font-semibold">{item.brand}</p>
-                            <p className="text-center text-xs text-black font-semibold">{item.model}</p>
-                        </div>
-                        <ul className="flex flex-row-reverse text-[10px] text-gray-700 gap-2 ">
-                            <li className="border-r border-r-gray-400 pr-2">{item.cpu}</li>
-                            <li className="border-r border-r-gray-400 pr-2">{item.gpu}</li>
-                            <li>{item.ram}</li>
-                        </ul>
-                        <div className="flex gap-4 items-center">
-                            <p className="text-xs text-gray-700 flex items-center gap-0.5">{item.year}<CalendarDays size={18} /></p>
-                            <p className="text-xs text-gray-900">{item.price.toLocaleString("fa-IR")}تومان </p>
-                        </div>
+    
 
-                        {Finder(item.id) ? (
-                            <div className="bg-gray-100 px-4 py-0.5 flex flex-row-reverse items-center justify-between w-2/3 border border-gray-200 shadow-md rounded-lg">
-                                {/* <button onClick={() => deleteProduct(item.id)}><Trash2 size={18} className="text-rose-600"/></button> */}
-                                <div className="flex flex-row-reverse items-center gap-4">
-                                    {Finder(item.id)?.quantity === 1 ? (
-                                        <button onClick={() => deacrement(item.id)} className="text-rose-600">
-                                            <Trash2 size={18} />
-                                        </button>
-                                    ) : (
-                                            <button onClick={() => deacrement(item.id)} className="text-rose-600">
-                                                -
-                                            </button>
-                                    )}
-                                    <p className="text-rose-600">{Finder(item.id)?.quantity}</p>
-                                    <button onClick={() => increament(item.id)} className="text-rose-600">+</button>
-                                </div>
-                            </div>
-                        ) : (
-                            <button className="text-xs flex flex-row items-center gap-3 text-white bg-gray-800/90 px-4 py-1.5 rounded-lg" onClick={() => {
-                                addProduct(item);
-                            }}><ShoppingCart size={18} />افرودن به سبد خرید</button>
-                        )}
+<div className="overflow-x-auto w-full h-full mt-2.5 px-2 py-2 scrollbar-none md:px-4">
+    <div className="flex flex-row items-center gap-2 h-full md:gap-4">
+        {result.map((item) => (
+            <div
+                key={item.id}
+                className="flex flex-col gap-2 items-center w-[195px] h-[287px] shrink-0 border border-gray-100 rounded-xl py-2.5 px-4 shadow-md md:w-[230px] md:h-[310px] lg:w-[250px] lg:h-[325px]"
+            >
+                <img
+                    src={item.photo}
+                    alt=""
+                    className="w-full h-full object-cover object-fit aspect-[4/3]"
+                />
+
+                <div className="flex flex-col items-center gap-0.5">
+                    <p className="text-center text-sm text-blue-500 font-semibold">
+                        {item.brand}
+                    </p>
+                    <p className="text-center text-xs text-black font-semibold">
+                        {item.model}
+                    </p>
+                </div>
+
+                <ul className="flex flex-row-reverse text-[10px] text-gray-700 gap-2">
+                    <li className="border-r border-r-gray-400 pr-2">
+                        {item.cpu}
+                    </li>
+                    <li className="border-r border-r-gray-400 pr-2">
+                        {item.gpu}
+                    </li>
+                    <li>{item.ram}</li>
+                </ul>
+
+                <div className="flex gap-4 items-center">
+                    <p className="text-xs text-gray-700 flex items-center gap-0.5">
+                        {item.year}
+                        <CalendarDays size={18} />
+                    </p>
+                    <p className="text-xs text-gray-900">
+                        {item.price.toLocaleString("fa-IR")} تومان
+                    </p>
+                </div>
+
+                {Finder(item.id) ? (
+                    <div className="bg-gray-100 px-4 py-0.5 flex flex-row-reverse items-center justify-between w-2/3 border border-gray-200 shadow-md rounded-lg">
+                        <div className="flex flex-row-reverse items-center gap-4">
+                            {Finder(item.id)?.quantity === 1 ? (
+                                <button
+                                    onClick={() => deacrement(item.id)}
+                                    className="text-rose-600"
+                                >
+                                    <Trash2 size={18} />
+                                </button>
+                            ) : (
+                                <button
+                                    onClick={() => deacrement(item.id)}
+                                    className="text-rose-600"
+                                >
+                                    -
+                                </button>
+                            )}
+
+                            <p className="text-rose-600">
+                                {Finder(item.id)?.quantity}
+                            </p>
+
+                            <button
+                                onClick={() => increament(item.id)}
+                                className="text-rose-600"
+                            >
+                                +
+                            </button>
+                        </div>
                     </div>
-                ))}
+                ) : (
+                    <button
+                        className="text-xs flex flex-row items-center gap-3 text-white bg-gray-800/90 px-4 py-1.5 rounded-lg"
+                        onClick={() => addProduct(item)}
+                    >
+                        <ShoppingCart size={18} />
+                        افزودن به سبد خرید
+                    </button>
+                )}
             </div>
-        </div>
+        ))}
+    </div>
+</div>
+
+
     )
 }
 export default Product

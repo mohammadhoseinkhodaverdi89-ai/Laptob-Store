@@ -10,7 +10,7 @@ import Shopping from "./ShoppingCart/Shopping"
 type LaptonInterface = typeof laptops
 
 function App() {
-  const [input, setInput] = useState<null | string>(null);
+  const [input, setInput] = useState<null | string>("");
   const [inputYear1,setInputYear1] = useState<number | null>(null)
   const [inputYear2,setInputYear2] = useState<number | null>(null)
   const [filtered,setFiltered] = useState<LaptonInterface>(laptops);
@@ -18,7 +18,7 @@ function App() {
   const [brand,setBrand] = useState<string | null>(null);
   const [order,setOrder] = useState<string>("ز بالا به پایین");
     const Allfilter = () => (
-    [...filtered].filter((item) => {
+    [...laptops].filter((item) => {
       const filterInput = `${item.model} ${item.brand} ${item.cpu} ${item.gpu}`.toLowerCase().includes(String(input).toLowerCase());
       const filterYear = (inputYear1 === null || item.year >= Number(inputYear1)) && 
       (inputYear2 === null || item.year <= Number(inputYear2) )
@@ -31,7 +31,7 @@ function App() {
       }else{
         return b.price - a.price
       }
-    })
+    }) 
   )
   return (
     <div className="w-full min-h-screen font-vazir md:px-2 bg-white" dir="rtl">
