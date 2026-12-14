@@ -11,14 +11,17 @@ type LaptonInterface = typeof laptops
 
 function App() {
   const [input, setInput] = useState<null | string>(null);
+  const [inputYear1,setInputYear1] = useState<number | null>(null)
+  const [inputYear2,setInputYear2] = useState<number | null>(null)
   const [filtered,setFiltered] = useState<LaptonInterface>(laptops);
   const [year,setYear] = useState<number | null>(null);
   const [brand,setBrand] = useState<string | null>(null);
   const [order,setOrder] = useState<string>("ز بالا به پایین");
     const Allfilter = () => (
     [...filtered].filter((item) => {
-      const filterInput = item.model.toLowerCase().includes(String(input).toLowerCase());
-      const filterYear = year === null || item.year === year;
+      const filterInput = `${item.model} ${item.brand} ${item.cpu} ${item.gpu}`.toLowerCase().includes(String(input).toLowerCase());
+      const filterYear = (inputYear1 === null || item.year >= Number(inputYear1)) && 
+      (inputYear2 === null || item.year <= Number(inputYear2) )
       const filterBrand = brand === null || item.brand === brand;
       return filterInput && filterYear && filterBrand
     })
@@ -41,8 +44,12 @@ function App() {
             setInput={setInput}
             // filtered={filtered}
             setFiltered={setFiltered}
-            year={year}
-            setYear={setYear}
+            // year={year}
+            // setYear={setYear}
+            inputYear1={inputYear1}
+            setInputYear1={setInputYear1}
+            setInputYear2={setInputYear2}
+            inputYear2={inputYear2}
             brand={brand}
             setBrand={setBrand}
             order={order}
