@@ -6,6 +6,7 @@ import Productfilter from "./Header/Productfilter"
 import Footer from "./Footer/Footer"
 import Product from "./Product/Product"
 import Shopping from "./ShoppingCart/Shopping"
+import Favoritefilter from "./Header/favoriteFilter"
 
 type LaptonInterface = typeof laptops
 
@@ -62,6 +63,7 @@ function App() {
           } />
           <Route path="/filter" element={<Productfilter filtered={filtered} />}/>
           <Route path="/shopping" element={<Shopping />}/>
+          <Route path="/favorite" element={<Favoritefilter />}/>
         </Routes>
       </BrowserRouter>
     </div>

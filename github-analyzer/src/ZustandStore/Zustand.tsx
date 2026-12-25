@@ -19,7 +19,6 @@ interface CartState {
 }
 export const useCartStore = create<CartState>((set) => ({
   product: [],
-  message: "افزودن به سبد خرید",
   addProduct: (item) =>
     set((state) => {
       return {
@@ -53,13 +52,5 @@ export const useCartStore = create<CartState>((set) => ({
         }
       }
     })
-  // deleteProduct : (id) =>
-  //   set((state) => {
-  //     return {
-  //       product : state.product.filter((item) => {
-  //         return item.id !== id
-  //       })
-  //     }
-  //   })
 }));
 export default useCartStore;

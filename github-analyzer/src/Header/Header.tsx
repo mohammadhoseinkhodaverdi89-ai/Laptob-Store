@@ -1,4 +1,4 @@
-import { UserRound, Menu, Laptop, Search, Funnel, CalendarDays, Tag, ArrowUpDown, LayoutGrid, ShoppingCart, Heart, House } from "lucide-react";
+import { UserRound, Menu, Laptop, Search, Funnel, CalendarDays, Tag, ArrowUpDown, LayoutGrid ,ShoppingCart, Heart, House } from "lucide-react";
 import photo1 from "./Photo/Neon Gaming Laptop on Rocky Ledge.png";
 import photo2 from "./Photo/Mylove.jpg";
 import React, { useEffect, useState } from "react";
@@ -76,8 +76,8 @@ function Header({ input, setInput, setFiltered, Allfilter, inputYear1, setInputY
                     <input type="text" className="border shadow-xs border-gray-100 bg-gray-200 rounded-lg hover:ring-2 hover:ring-gray-300 md:pr-7 lg:pr-9 lg:pl-10 md:py-0.5 lg:py-1.5 placeholder:text-xs outline-0 focus:ring-1 focus:ring-gray-300 lg:placeholder:text-sm" placeholder="جستجو دراپتاب ها..." value={input ?? ""} onChange={((e: React.ChangeEvent<HTMLInputElement>) => setInput(e.target.value))} />
                     <p className="absolute -translate-y-1/2 top-1/2 md:right-1.5 lg:right-2 text-gray-600"><Search size={15} className="lg:w-[18px] lg:h-[18px]" /></p>
                     <div className="flex flex-row items-center md:gap-6 lg:gap-7">
-                        <p><ShoppingCart size={18} className="lg:w-6 lg:h-6" /></p>
-                        <p><UserRound size={18} className="lg:w-6 lg:h-6" /></p>
+                        <p onClick={() => navigate("/shopping")}><ShoppingCart size={18} className="lg:w-6 lg:h-6" /></p>
+                        <p onClick={() => navigate("/favorite")}><UserRound size={18} className="lg:w-6 lg:h-6" /></p>
                     </div>
                 </div>
             </header>
@@ -120,7 +120,7 @@ function Header({ input, setInput, setFiltered, Allfilter, inputYear1, setInputY
                         </p>
 
                         <h1 className="max-w-40 md:max-w-2xl text-xl md:text-2xl font-bold leading-8">
-                            لپتاب های اداری و دانشچویی 
+                            لپتاب های اداری و دانشچویی
                             <br />
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">
                                 {" "}بهترین
@@ -135,6 +135,7 @@ function Header({ input, setInput, setFiltered, Allfilter, inputYear1, setInputY
                     </motion.div>
                 )}
             </div>
+
             <motion.div
                 initial={{ opacity: 0, y: 20, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -142,42 +143,86 @@ function Header({ input, setInput, setFiltered, Allfilter, inputYear1, setInputY
                     duration: 0.7,
                     ease: [0.22, 1, 0.36, 1]
                 }}
-                className="relative flex flex-row-reverse items-center justify-between w-full h-full mt-4 px-2 sm:px-2 md:border md:border-gray-100 md:shadow-md md:px-1.5 md:py-3 md:rounded-lg">
-                <button className="flex items-center md:justify-center gap-2 sm:gap-1.5 bg-blue-600 px-3 py-2.5 rounded-xl text-white text-xs sm:text-xs shadow-md md:shadow-sm md:w-2/4 md:px-0 md:py" onClick={() => {
-                    setFiltered(Allfilter);
-                    navigate("/filter")
-                }}><Funnel size={18} />اعمال فیلتر</button>
-                <div className="relative w-full">
-                    <div className="flex flex-row gap-5">
-                        <input type="text" value={inputYear1 ?? ""} className="md:shadow-md border border-gray-300 outline-0 md:w-[135px] md:px-3 md:rounded-xl md:placeholder:text-sm placeholder:text-gray-400 focus:ring-1 focus:ring-gray-400" onChange={((e) => setInputYear1(e.target.value))} placeholder="از سال" maxLength={4}/>
-                        <span>-</span>
-                        <input type="text" value={inputYear2 ?? ""} className="md:shadow-md border border-gray-300 outline-0 ring-0 md:w-[135px] md:px-3 md:py-0.5 md:rounded-xl md:placeholder:text-sm placeholder:text-gray-400 focus:ring-1 focus:ring-gray-400" onChange={((e) => setInputYear2(e.target.value))} placeholder="تا سال" />
-                    </div>
-                </div>
-                <div className="relative w-4/5 hover:cursor-pointer">
-                    <button onClick={(() => isopen === "brand" ? setIsopen("") : setIsopen("brand"))} className="flex gap-1.5 sm:gap-2 items-center text-xs sm:text-sm text-gray-700 bg-gray-100 px-3 py-2 rounded-xl shadow-md md:shadow-sm md:w-3/4 md:justify-center"><span className="text-gray-700"><Tag size={18} /></span>برند</button>
-                    {isopen === "brand" && (
-                        <div className="absolute top-full left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 border border-gray-200 rounded-lg shadow-lg mt-2 px-3 py-2">
-                            {["ASUS", "Lenovo", "Dell", "HP", "Acer"].map((item, index) => (
+                className="relative flex flex-row-reverse flex-nowrap items-center gap-2 w-full min-w-0 mt-4 px-2 md:border md:border-gray-100 md:shadow-md md:px-1.5 md:py-3 md:rounded-lg"
+            >
+                <button
+                    className="flex flex-1 min-w-0 items-center justify-center gap-1 px-1 py-2.5 bg-blue-600 rounded-xl text-white text-xs shadow-md md:shadow-sm"
+                    onClick={() => {
+                        setFiltered(Allfilter);
+                        navigate("/filter");
+                    }}
+                >
+                    <Funnel size={16} className="shrink-0" />
+                    <span className="truncate">اعمال فیلتر</span>
+                </button>
 
-                                <p key={index} className={`text-xs transition-color transition-transform duration-300 hover:text-blue-600 hover:scale-95 active:scale-90 z-50
-                                ${brand === item ? "text-blue-600" : "text-gray-700"}`} onClick={() => setBrand(item)}>{item}</p>
+                <div className="flex flex-1 min-w-0 gap-1">
+                    <input
+                        type="text"
+                        value={inputYear1 ?? ""}
+                        onChange={(e) => setInputYear1(e.target.value === "" ? null : Number(e.target.value))}
+                        placeholder="از سال"
+                        maxLength={4}
+                        className="block flex-1 min-w-0 w-0 px-1 py-2 text-xs placeholder:text-[9px] rounded-md border border-gray-300 outline-none focus:ring-1 focus:ring-gray-400 md:px-3 md:rounded-xl md:placeholder:text-sm"
+                    />
+
+                    <input
+                        type="text"
+                        value={inputYear2 ?? ""}
+                        onChange={(e) => setInputYear2(e.target.value === "" ? null : Number(e.target.value))}
+                        placeholder="تا سال"
+                        maxLength={4}
+                        className="block flex-1 min-w-0 w-0 px-1 py-2 text-xs placeholder:text-[9px] rounded-md border border-gray-300 outline-none focus:ring-1 focus:ring-gray-400 md:px-3 md:rounded-xl md:placeholder:text-sm"
+                    />
+                </div>
+
+                <div className="relative flex-1 min-w-0">
+                    <button
+                        onClick={() => isopen === "brand" ? setIsopen("") : setIsopen("brand")}
+                        className="flex w-full min-w-0 items-center justify-center gap-1 px-1 py-2 bg-gray-100 text-gray-700 text-xs rounded-xl shadow-md md:shadow-sm"
+                    >
+                        <Tag size={16} className="shrink-0" />
+                        <span className="truncate">برند</span>
+                    </button>
+
+                    {isopen === "brand" && (
+                        <div className="absolute z-50 top-full left-1/2 -translate-x-1/2 mt-2 flex flex-col items-center gap-2 px-3 py-2 bg-white border border-gray-200 rounded-lg shadow-lg">
+                            {["ASUS", "Lenovo", "Dell", "HP", "Acer"].map((item, index) => (
+                                <p
+                                    key={index}
+                                    className={`text-xs cursor-pointer transition-colors duration-300 hover:text-blue-600 ${brand === item ? "text-blue-600" : "text-gray-700"
+                                        }`}
+                                    onClick={() => setBrand(item)}
+                                >
+                                    {item}
+                                </p>
                             ))}
                         </div>
                     )}
                 </div>
-                <div className="relative w-full hover:cursor-pointer">
-                    <button onClick={(() => isopen === "Sorting" ? setIsopen("") : setIsopen("Sorting"))} className="flex items-center gap-1.5 bg-gray-100 text-gray-700 px-3 py-2 text-xs sm:text-sm rounded-xl shadow-md md:shadow-sm md:w-3/4 md:justify-center"><span>< ArrowUpDown size={18} /></span>مرتب سازی</button>
-                    <div>
-                        {isopen === "Sorting" && (
-                            <div className="absolute top-full -translate-x-1/2 left-1/2 mt-2 px-3 py-2 border border-gray-200 flex flex-col gap-1 rounded-xl">
-                                {["از پایین به بالا", "از بالا به پایین"].map((item, index) => (
-                                    <p key={index} className={`text-xs transition-all duration-300 hover:text-blue-600 hover:scale-105 active:scale-95
-                                     ${order === item ? "text-blue-600" : "text-gray-700"}`} onClick={() => setOrder(item)}>{item}</p>
-                                ))}
-                            </div>
-                        )}
-                    </div>
+                <div className="relative flex-1 min-w-0">
+                    <button
+                        onClick={() => isopen === "Sorting" ? setIsopen("") : setIsopen("Sorting")}
+                        className="flex w-full min-w-0 items-center justify-center gap-1 px-1 py-2 bg-gray-100 text-gray-700 text-xs rounded-xl shadow-md md:shadow-sm"
+                    >
+                        <ArrowUpDown size={16} className="shrink-0" />
+                        <span className="truncate">مرتب‌سازی</span>
+                    </button>
+
+                    {isopen === "Sorting" && (
+                        <div className="absolute z-50 top-full left-1/2 -translate-x-1/2 mt-2 flex flex-col gap-2 px-3 py-2 bg-white border border-gray-200 rounded-xl shadow-lg whitespace-nowrap">
+                            {["از پایین به بالا", "از بالا به پایین"].map((item, index) => (
+                                <p
+                                    key={index}
+                                    className={`text-xs cursor-pointer transition-colors duration-300 hover:text-blue-600 ${order === item ? "text-blue-600" : "text-gray-700"
+                                        }`}
+                                    onClick={() => setOrder(item)}
+                                >
+                                    {item}
+                                </p>
+                            ))}
+                        </div>
+                    )}
                 </div>
             </motion.div>
         </div>
